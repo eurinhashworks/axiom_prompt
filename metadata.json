@@ -1,0 +1,5 @@
+{
+  "name": "Axiom Prompt Architect",
+  "description": "An advanced prompt engineering tool that analyzes, scores, and optimizes prompts using the Axiom methodology (Clarity, Context, Constraints).",
+  "requestFramePermissions": []
+}
