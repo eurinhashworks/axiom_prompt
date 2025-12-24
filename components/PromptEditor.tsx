@@ -35,6 +35,7 @@ export const PromptEditor: React.FC<PromptEditorProps> = ({ value, onChange, onA
           placeholder="Entrez votre prompt brut ici..."
           className="w-full h-full p-6 bg-slate-900 text-slate-200 resize-none focus:outline-none font-mono text-sm leading-relaxed placeholder-slate-600"
           spellCheck={false}
+          aria-label="Prompt original à optimiser"
         />
         <div className="absolute bottom-6 right-6">
             <button

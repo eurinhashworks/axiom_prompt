@@ -25,7 +25,11 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({ result }) => {
       {/* Top Section: Score & Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Gauge */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center shadow-lg">
+        <div
+            className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center shadow-lg"
+            role="img"
+            aria-label={`Score Axiom: ${result.overallScore} sur 100`}
+        >
             <ScoreGauge score={result.overallScore} />
         </div>
 
@@ -50,8 +54,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({ result }) => {
             <button 
                 onClick={handleCopy}
                 className="text-xs flex items-center space-x-1 text-slate-400 hover:text-white transition-colors uppercase font-mono bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-md"
+                aria-live="polite"
             >
-                {copied ? <CheckCircle2 size={14} className="text-green-400" /> : <Copy size={14} />}
+                {copied ? <CheckCircle2 size={14} className="text-green-400" aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                 <span>{copied ? 'Copié' : 'Copier'}</span>
             </button>
         </div>

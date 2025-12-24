@@ -47,10 +47,16 @@ const App: React.FC = () => {
              <button 
                 onClick={() => setShowInfo(!showInfo)}
                 className="text-slate-400 hover:text-white transition-colors"
+                aria-label="Informations sur la méthodologie Axiom"
+                aria-expanded={showInfo}
             >
                 <Info size={20} />
              </button>
-             <a href="#" className="text-slate-400 hover:text-white transition-colors">
+             <a
+                href="#"
+                className="text-slate-400 hover:text-white transition-colors"
+                aria-label="Voir le code source sur GitHub"
+             >
                 <Github size={20} />
              </a>
           </div>
@@ -101,8 +107,12 @@ const App: React.FC = () => {
                     />
                 </div>
                  {error && (
-                    <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-lg flex items-center gap-3 animate-pulse">
-                        <XCircle size={20} />
+                    <div
+                        className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-lg flex items-center gap-3 animate-pulse"
+                        role="alert"
+                        aria-live="assertive"
+                    >
+                        <XCircle size={20} aria-hidden="true" />
                         <span>{error}</span>
                     </div>
                 )}
